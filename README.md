@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="front/mobile/macos/Runner/Assets.xcassets/AppIcon.appiconset/app_icon_256.png" width="96" height="96" alt="japanese-learning-app Logo" />
+<img src="docs/cover.png" alt="japanese-learning-app cover" width="800" />
 
 # japanese-learning-app
 

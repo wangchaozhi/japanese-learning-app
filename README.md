@@ -4,64 +4,55 @@
 
 # japanese-learning-app
 
-**A full-stack Japanese learning app built with Go, React, and Flutter — featuring Kana drills, JLPT N5 flashcards, and TTS pronunciation.**
+**基于 Go 后端、React 管理端与 Flutter 移动端的全栈日语学习应用，支持五十音、N5 词卡与 TTS 发音。**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/japanese-learning-app?color=007aff&label=Release)](https://github.com/wangchaozhi/japanese-learning-app/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/japanese-learning-app?style=flat&color=f59e0b)](https://github.com/wangchaozhi/japanese-learning-app/stargazers)
 
-**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
 
-[Download Latest](https://github.com/wangchaozhi/japanese-learning-app/releases/latest)
+[下载最新版](https://github.com/wangchaozhi/japanese-learning-app/releases/latest)
 
 </div>
 
 ---
 
-A starter full-stack Japanese learning project powered by a Go backend, a React operations admin console, and a Flutter mobile client. It retains foundational capabilities such as accounts, roles, menus, button-level permissions, and avatars while tailoring the mobile home screen for Japanese study.
+一个基于 Go 后端、React 管理端和 Flutter 移动端的日语学习项目起点。当前保留了账号、角色、菜单、按钮权限和头像等基础能力，并把移动端首页调整为日语学习场景。学习功能已落地**五十音练习**（平假名/片假名图浏览，清音/浊音/拗音分组 + 按组选择题测验）和**单词卡片**（N5 词库翻卡，前后切换，含例句，并支持看词选义的单词测验）。单词卡片支持**收藏与错题本**（星标收藏、测验答错自动收录），并可点喇叭朗读发音。**听力跟读**（听发音选释义）基于 TTS 实现。首页的**学习记录**（今日复习、连续学习天数、已学单词、N5 进度、每日目标进度）由本地学习行为实时统计，点右上角图标可查看近 14 天复习柱状图。后续可继续扩展课程和云端复习记录。
 
-Implemented learning features include:
+> 发音与听力依赖设备的日语 TTS 引擎（`flutter_tts`），需在真机上验证语音效果；模拟器或缺少日语语音包的设备可能无声。
 
-- **Kana Practice (Gojūon)**: Hiragana/Katakana chart browsing, Seion/Dakuon/Yōon groupings, and group-based multiple-choice quizzes
-- **Vocabulary Flashcards**: JLPT N5 word deck with flip cards, prev/next navigation, example sentences, word-to-meaning quizzes, **Favorites & Mistake Book** (star bookmarking + automatic collection of missed quiz items), and tap-to-speak audio
-- **Listening & Shadowing**: Listen-to-meaning drills powered by TTS
-- **Learning Progress**: Real-time local tracking on the home screen (today's reviews, study streak, learned words, N5 progress, daily goal progress), plus a 14-day review bar chart via the top-right icon
-
-Courses and cloud-synced review history can be extended on top of this foundation.
-
-> Pronunciation and listening rely on the device's Japanese TTS engine (`flutter_tts`). Verify audio playback on a physical device; emulators or devices without a Japanese voice pack may produce no sound.
-
-## Project Structure
+## 项目结构
 
 ```text
 .
-├── docker-compose.yml                 # PostgreSQL + MinIO local dev environment
-├── backend/                           # Go backend module
-│   ├── go.mod / go.sum                # Backend dependencies
-│   ├── cmd/server/main.go             # Go server entry point
+├── docker-compose.yml                 # PostgreSQL + MinIO 本地开发环境
+├── backend/                           # Go 后端模块
+│   ├── go.mod / go.sum                # 后端依赖
+│   ├── cmd/server/main.go             # Go 服务入口
 │   └── internal/
-│       ├── admin/                     # Admin APIs
-│       ├── auth/                      # Authentication APIs
-│       ├── server/                    # Routing and CORS
-│       └── store/                     # GORM, PostgreSQL, SQL migrations
-│           └── migrations/            # Modular SQL migration files
-├── front/admin/                       # React + TypeScript + Vite operations console
-└── front/mobile/                      # Flutter Japanese learning client
+│       ├── admin/                     # 管理端接口
+│       ├── auth/                      # 登录接口
+│       ├── server/                    # 路由和 CORS
+│       └── store/                     # GORM、PostgreSQL、SQL 迁移
+│           └── migrations/            # 模块化 SQL 迁移文件
+├── front/admin/                       # React + TypeScript + Vite 学习运营后台
+└── front/mobile/                      # Flutter 日语学习端
 ```
 
-## Prerequisites
+## 环境要求
 
 - Docker / Docker Compose
 - Go 1.26+
-- Node.js and npm
+- Node.js 和 npm
 - Flutter SDK 3.10+
 
-## Start PostgreSQL and MinIO
+## 启动 PostgreSQL 和 MinIO
 
 ```bash
 docker compose up -d postgres minio
 ```
 
-Default PostgreSQL connection details:
+PostgreSQL 默认连接信息：
 
 ```text
 host=localhost
@@ -71,14 +62,14 @@ user=japanese_learning
 password=japanese_learning_password
 ```
 
-The backend uses the above connection by default. You can override it with `DATABASE_DSN`:
+后端默认会使用上面的连接。也可以通过 `DATABASE_DSN` 覆盖：
 
 ```bash
 cd backend
 DATABASE_DSN="host=localhost port=5432 user=japanese_learning password=japanese_learning_password dbname=japanese_learning_app sslmode=disable TimeZone=Asia/Shanghai" go run ./cmd/server
 ```
 
-Backend configuration files live in `backend/configs/` and default to `local.yml`. Switch environments via `APP_ENV`:
+后端配置文件位于 `backend/configs/`，默认加载 `local.yml`。可通过 `APP_ENV` 切换环境：
 
 ```bash
 cd backend
@@ -87,9 +78,9 @@ APP_ENV=dev go run ./cmd/server
 APP_ENV=prod DATABASE_DSN="..." MINIO_ENDPOINT="..." MINIO_ACCESS_KEY="..." MINIO_SECRET_KEY="..." go run ./cmd/server
 ```
 
-You can also specify a full config path using `CONFIG_FILE`. The server listens on `0.0.0.0:8080` by default for easy access from desktop clients, Android emulators, and physical devices on the same LAN.
+也可以通过 `CONFIG_FILE` 指定完整配置文件路径。服务本地默认监听 `0.0.0.0:8080`，便于桌面端、Android 模拟器和同网段真机访问。
 
-Default MinIO details:
+MinIO 默认信息：
 
 ```text
 API:     http://localhost:9000
@@ -99,7 +90,7 @@ password: japanese_learning_password
 bucket:  japanese-learning-avatars
 ```
 
-Override with environment variables:
+也可以通过环境变量覆盖：
 
 ```text
 MINIO_ENDPOINT
@@ -109,7 +100,7 @@ MINIO_USE_SSL
 MINIO_AVATAR_BUCKET
 ```
 
-## Start the Backend
+## 启动后端
 
 ```bash
 cd backend
@@ -117,21 +108,22 @@ go mod download
 go run ./cmd/server
 ```
 
-Default service URL:
+服务默认运行在：
 
 ```text
 http://localhost:8080
 ```
 
-On first startup, the server automatically runs `backend/internal/store/migrations/*.sql` and tracks applied versions in the `schema_migrations` table. It also creates the avatar bucket automatically. User theme, avatar object key, and thumbnail object key are added to `admin_users` via migrations.
+首次启动会自动执行 `backend/internal/store/migrations/*.sql`。已执行版本记录在 `schema_migrations` 表中。
+后端也会自动创建头像 bucket。用户主题、头像对象 key 和缩略图对象 key 由迁移文件写入 `admin_users` 扩展字段。
 
-Health check:
+健康检查：
 
 ```text
 GET /api/health
 ```
 
-## Start the Admin Console
+## 启动学习运营后台
 
 ```bash
 cd front/admin
@@ -139,14 +131,14 @@ npm install
 npm run dev
 ```
 
-Default admin accounts:
+后台默认账号：
 
 ```text
 admin / 123456
 operator / 123456
 ```
 
-`admin` has all menu and button permissions. Button permissions include:
+`admin` 拥有全部菜单和按钮权限。按钮权限包括：
 
 ```text
 user:create
@@ -160,7 +152,7 @@ menu:edit
 menu:delete
 ```
 
-## Start the Mobile Learning Client
+## 启动日语学习端
 
 ```bash
 cd front/mobile
@@ -168,32 +160,32 @@ flutter pub get
 flutter run
 ```
 
-Default learner account:
+学习端默认账号：
 
 ```text
 user / 123456
 ```
 
-The mobile client supports platform-specific default API base URLs and compile-time overrides:
+学习端 API 地址支持平台默认值和编译参数覆盖：
 
 ```text
-Android emulator:              http://10.0.2.2:8080
-macOS/iOS/Windows/Linux/Web:   http://127.0.0.1:8080
+Android 模拟器: http://10.0.2.2:8080
+macOS/iOS/Windows/Linux/Web: http://127.0.0.1:8080
 ```
 
-When debugging on a physical device, pass your host machine's LAN IP:
+真机调试时传入宿主机局域网 IP：
 
 ```bash
 flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8080
 ```
 
-Release CI pins the API base URL via `--dart-define` when building the Android APK. The default value is:
+Release CI 构建 Android APK 时会通过 `--dart-define` 固定 API 地址。默认值是：
 
 ```text
 http://192.168.1.23:8080
 ```
 
-To customize it, set the `MOBILE_API_BASE_URL` repository variable on GitHub. To sign CI release builds with a production keystore, configure these GitHub Secrets:
+如需调整，在 GitHub 仓库变量中设置 `MOBILE_API_BASE_URL`。如果要让 CI 产物使用正式 release 签名，在 GitHub Secrets 中配置：
 
 ```text
 ANDROID_KEYSTORE_BASE64
@@ -202,9 +194,9 @@ ANDROID_KEY_ALIAS
 ANDROID_KEY_PASSWORD
 ```
 
-`ANDROID_KEYSTORE_BASE64` is the Base64-encoded contents of your `.jks` file. If secrets are not fully configured, CI falls back to debug signing so test APKs can still be produced.
+其中 `ANDROID_KEYSTORE_BASE64` 是 `.jks` 文件的 Base64 内容；未配置完整 secrets 时，CI 会回退到 debug 签名，方便继续生成测试 APK。
 
-## Backend APIs
+## 后端接口
 
 ```text
 POST   /api/admin/login
@@ -233,7 +225,7 @@ PUT    /api/admin/menus/{id}
 DELETE /api/admin/menus/{id}
 ```
 
-Unified response format:
+统一响应格式：
 
 ```json
 {
@@ -243,7 +235,7 @@ Unified response format:
 }
 ```
 
-## Common Commands
+## 常用命令
 
 ```bash
 # PostgreSQL + MinIO
@@ -251,17 +243,17 @@ docker compose up -d postgres minio
 docker compose logs -f postgres
 docker compose logs -f minio
 
-# Backend
+# 后端
 cd backend
 go run ./cmd/server
 go test ./...
 
-# Admin console
+# 学习运营后台
 cd front/admin
 npm run dev
 npm run build
 
-# Mobile learning client
+# 日语学习端
 cd front/mobile
 flutter run
 ```

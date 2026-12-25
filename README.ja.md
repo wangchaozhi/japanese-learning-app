@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/japanese-learning-app?color=007aff&label=Release)](https://github.com/wangchaozhi/japanese-learning-app/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/japanese-learning-app?style=flat&color=f59e0b)](https://github.com/wangchaozhi/japanese-learning-app/stargazers)
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+[简体中文](README.md) | [English](README.en.md) | **日本語**
 
 [最新版をダウンロード](https://github.com/wangchaozhi/japanese-learning-app/releases/latest)
 
